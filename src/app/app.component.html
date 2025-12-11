@@ -1,0 +1,125 @@
+<div class="container">
+  <header>
+    <h1 data-testid="main-title">Application de Test Playwright</h1>
+    <p data-testid="subtitle">Mini projet Angular pour démonstration E2E</p>
+  </header>
+
+  <section class="counter-section">
+    <h2>Compteur</h2>
+    <div class="counter-container">
+      <button 
+        data-testid="decrement-btn" 
+        class="btn btn-danger"
+        (click)="decrement()">
+        -
+      </button>
+      <span data-testid="counter-value" class="counter-value">{{ counter }}</span>
+      <button 
+        data-testid="increment-btn" 
+        class="btn btn-success"
+        (click)="increment()">
+        +
+      </button>
+    </div>
+    <button 
+      data-testid="reset-btn" 
+      class="btn btn-secondary"
+      (click)="reset()">
+      Réinitialiser
+    </button>
+  </section>
+
+  <section class="form-section">
+    <h2>Formulaire de Contact</h2>
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Nom:</label>
+        <input 
+          type="text" 
+          id="name" 
+          data-testid="name-input"
+          [(ngModel)]="formData.name" 
+          name="name"
+          placeholder="Votre nom"
+        />
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input 
+          type="email" 
+          id="email" 
+          data-testid="email-input"
+          [(ngModel)]="formData.email" 
+          name="email"
+          placeholder="votre@email.com"
+        />
+      </div>
+      
+      <div class="form-group">
+        <label for="message">Message:</label>
+        <textarea 
+          id="message" 
+          data-testid="message-input"
+          [(ngModel)]="formData.message" 
+          name="message"
+          placeholder="Votre message"
+          rows="4"
+        ></textarea>
+      </div>
+      
+      <button 
+        type="submit" 
+        data-testid="submit-btn"
+        class="btn btn-primary">
+        Envoyer
+      </button>
+    </form>
+
+    <div 
+      *ngIf="submitMessage" 
+      data-testid="submit-message"
+      class="alert alert-success">
+      {{ submitMessage }}
+    </div>
+  </section>
+
+  <section class="list-section">
+    <h2>Liste de Tâches</h2>
+    <div class="task-input">
+      <input 
+        type="text" 
+        data-testid="task-input"
+        [(ngModel)]="newTask" 
+        placeholder="Nouvelle tâche"
+        (keyup.enter)="addTask()"
+      />
+      <button 
+        data-testid="add-task-btn"
+        class="btn btn-primary"
+        (click)="addTask()">
+        Ajouter
+      </button>
+    </div>
+    
+    <ul class="task-list" data-testid="task-list">
+      <li *ngFor="let task of tasks; let i = index" 
+          [attr.data-testid]="'task-item-' + i"
+          class="task-item">
+        <span>{{ task }}</span>
+        <button 
+          [attr.data-testid]="'delete-task-' + i"
+          class="btn btn-small btn-danger"
+          (click)="deleteTask(i)">
+          Supprimer
+        </button>
+      </li>
+    </ul>
+    
+    <div *ngIf="tasks.length === 0" data-testid="empty-tasks" class="empty-message">
+      Aucune tâche pour le moment
+    </div>
+  </section>
+</div>
+
+<router-outlet />
